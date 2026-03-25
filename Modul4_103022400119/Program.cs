@@ -26,8 +26,57 @@ public class KodePaket
         KodePaket kodePaket = new KodePaket();
         Console.WriteLine("Masukkan nama paket: ");
         string namaPaket = Console.ReadLine();
-        
-            string kode = kodePaket.getKodePaket(namaPaket);
-            Console.WriteLine($"Kode paket untuk {namaPaket} adalah: {kode}");
+
+        string kode = kodePaket.getKodePaket(namaPaket);
+        Console.WriteLine($"Kode paket untuk {namaPaket} adalah: {kode}");
     }
 }
+
+public class MesinKopi
+{
+    public enum MachineState { On, Off, Brewing, Standby, Maintenance, exit };
+
+    public static void Main(string[] args)
+    {
+        MachineState state = MachineState.Off;
+        string[] screenName = { "on", "off", "brewing", "standby", "maintenance", "exit" };
+        while (state != MachineState.exit)
+        {
+            Console.WriteLine("mesin kopi " + screenName[(int)state]);
+            Console.Write("Enter Command : ");
+
+            string command = Console.ReadLine();
+         
+            switch (state)
+            {
+                case MachineState.Off:
+                    if (command == "standby")
+                        state = MachineState.Standby;
+                 break;
+                case MachineState.Standby:
+                    if (command == "brewing")
+                        state = MachineState.Brewing;
+                    if (command == "off")
+                        state = MachineState.Off;
+                    if (command == "maintenace")
+                        state = MachineState.Maintenance;
+                    break;
+                case MachineState.Brewing:
+                    if (command == "standby")
+                        state = MachineState.Standby;
+                    if (command == "maintenance")
+                        state = MachineState.Maintenance;
+                 break;
+                case MachineState.Maintenance:
+                    if (command == "standby")
+                        state = MachineState.Standby;
+                 break;
+            }
+                if (command == "exit")
+                    {
+                        state = MachineState.exit;
+            }
+        }
+    }
+}
+
